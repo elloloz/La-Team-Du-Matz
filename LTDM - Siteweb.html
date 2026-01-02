@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Team Du Matz - Motocross & Quad</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLES & RESET --- */
+        :root {
+            --bg-dark: #1A1A1A;
+            --bg-card: #2D2D2D;
+            --text-light: #F5F5F0;
+            --accent-orange: #FF4500;
+            --accent-green: #4CAF50;
+            --font-title: 'Oswald', sans-serif;
+            --font-body: 'Lato', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- TYPOGRAPHIE --- */
+        h1, h2, h3 { font-family: var(--font-title); text-transform: uppercase; }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--text-light);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-orange);
+            margin: 10px auto 0;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-orange);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-family: var(--font-title);
+            letter-spacing: 1px;
+            border: 2px solid var(--accent-orange);
+            cursor: pointer;
+        }
+        .btn:hover { background-color: transparent; color: var(--accent-orange); }
+
+        /* --- HEADER & NAV --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+        }
+
+        /* --- LOGO ROTATION --- */
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 70px; /* Taille du logo ajustée */
+            width: auto;
+            /* Pas de border-radius pour garder la forme du PNG */
+            transition: transform 0.8s ease-in-out; 
+            cursor: pointer;
+        }
+        
+        /* Au passage de la souris, le logo tourne à 360 degrés */
+        .logo-img:hover { 
+            transform: rotate(360deg); 
+        }
+
+        nav ul { display: flex; gap: 20px; align-items: center; }
+        nav ul li a { font-size: 0.9rem; font-weight: 700; text-transform: uppercase; }
+        nav ul li a:hover { color: var(--accent-orange); }
+
+        .burger { display: none; font-size: 1.5rem; cursor: pointer; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            /* IMAGE DE FOND (Assurez-vous qu'elle est dans le dossier) */
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url('470702171_122127784736514411_290512872237645855_n.jpg'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+        .hero h1 { font-size: 4rem; line-height: 1.1; margin-bottom: 10px; }
+        .hero p { font-size: 1.5rem; margin-bottom: 30px; font-weight: 300; }
+
+        /* --- ABOUT SECTION --- */
+        .about {
+            padding: 80px 10%;
+            background-color: #F5F5F0;
+            color: #1A1A1A;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h2 { color: #1A1A1A; margin-bottom: 20px; font-size: 2rem; }
+        .about-text p { margin-bottom: 15px; font-size: 1.1rem; color: #444; }
+
+        .about-img-single {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .about-img-single img {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+        .about-img-single img:hover { transform: scale(1.02); }
+
+        .stats { display: flex; gap: 20px; margin-top: 30px; }
+        .stat-box {
+            text-align: center; background: #fff; padding: 15px;
+            border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); flex: 1;
+        }
+        .stat-box i { color: var(--accent-orange); font-size: 1.5rem; margin-bottom: 10px; }
+        .stat-box strong { display: block; font-size: 1.2rem; font-family: var(--font-title); }
+
+        /* --- EVENT 2026 --- */
+        .event { padding: 80px 10%; background-color: var(--bg-card); text-align: center; }
+        .date-badge {
+            display: inline-block; background: var(--accent-orange); color: white;
+            padding: 10px 20px; font-size: 1.5rem; font-weight: bold;
+            font-family: var(--font-title); margin-bottom: 30px; transform: skew(-10deg);
+        }
+        .program-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px; margin-top: 40px;
+        }
+        .program-card {
+            background: var(--bg-dark); padding: 30px; border-radius: 10px;
+            border-bottom: 3px solid var(--accent-orange);
+        }
+        .program-card h3 { margin-bottom: 15px; color: var(--accent-orange); }
+
+        /* --- HISTORIQUE --- */
+        .history { padding: 80px 10%; background-color: #151515; border-top: 1px solid #333; }
+        .history-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-top: 40px; }
+        .history-card {
+            background: #222; border-radius: 15px; overflow: hidden; position: relative;
+            border-bottom: 4px solid var(--accent-orange); transition: transform 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        .history-card:hover { transform: translateY(-5px); }
+        .history-img-top { width: 100%; height: 250px; overflow: hidden; }
+        .history-img-top img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .history-card:hover .history-img-top img { transform: scale(1.1); }
+        .history-content { padding: 30px; position: relative; z-index: 2; }
+        .history-content h3 { color: var(--accent-orange); font-size: 1.8rem; margin-bottom: 15px; }
+        .history-list li { margin-bottom: 8px; font-size: 0.95rem; color: #ddd; }
+        .history-list i { color: var(--accent-green); margin-right: 10px; }
+
+        /* --- SECURITY --- */
+        .security { padding: 60px 10%; background-color: var(--bg-dark); border-top: 1px solid #333; }
+        .gear-grid { display: flex; justify-content: center; flex-wrap: wrap; gap: 40px; margin-top: 40px; }
+        .gear-item { text-align: center; width: 100px; }
+        .gear-item i {
+            font-size: 2.5rem; color: var(--text-light); margin-bottom: 10px;
+            border: 2px solid #555; padding: 20px; border-radius: 50%; transition: 0.3s;
+        }
+        .gear-item:hover i { border-color: var(--accent-green); color: var(--accent-green); }
+
+        /* --- GALLERY --- */
+        .gallery { padding: 80px 5%; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; }
+        .gallery-item { height: 250px; overflow: hidden; border-radius: 5px; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .gallery-item:hover img { transform: scale(1.1); }
+
+        /* --- SECTION PARTENAIRES --- */
+        .partners { background-color: #F5F5F0; color: #1A1A1A; padding: 80px 5%; }
+
+        .category-title {
+            background: #222;
+            color: var(--accent-orange);
+            padding: 10px 20px;
+            margin-top: 50px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+            text-transform: uppercase;
+            font-size: 1.5rem;
+            font-family: var(--font-title);
+            display: inline-block;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .partners-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+            gap: 25px; 
+            align-items: stretch;
+        }
+
+        .partner-card {
+            background: white; border-radius: 8px; overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            display: flex; flex-direction: column; transition: transform 0.2s; border: 1px solid #e0e0e0;
+        }
+        .partner-card:hover {
+            transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); border-color: var(--accent-orange);
+        }
+        .card-img {
+            height: 150px; background-color: #fff; border-bottom: 1px solid #eee;
+            display: flex; align-items: center; justify-content: center; padding: 15px;
+        }
+        .card-img img { max-height: 100%; max-width: 90%; object-fit: contain; }
+        .card-content {
+            padding: 20px; flex-grow: 1; display: flex; flex-direction: column; text-align: left;
+        }
+        .card-content h3 { margin: 0 0 5px 0; color: var(--accent-orange); font-size: 1.2rem; }
+        .activity { font-weight: bold; font-size: 0.85rem; margin-bottom: 10px; color: #555; text-transform: uppercase; }
+        .details { font-size: 0.9rem; color: #666; line-height: 1.4; margin-top: auto; }
+        .phone {
+            display: block; margin-top: 8px; color: #222; font-weight: 700;
+            background: #eee; padding: 5px 10px; border-radius: 4px; text-align: center;
+        }
+
+        /* --- CONTACT --- */
+        .contact-section { padding: 80px 10%; background-color: #222; text-align: center; border-top: 5px solid var(--accent-orange); }
+        .contact-info-box { display: flex; flex-direction: column; gap: 20px; align-items: center; margin-top: 30px; }
+        .contact-btn {
+            background-color: white; color: #1A1A1A; padding: 15px 40px;
+            font-weight: bold; font-size: 1.1rem; border-radius: 50px;
+            display: inline-flex; align-items: center; gap: 10px;
+        }
+        .contact-btn:hover { background-color: var(--accent-orange); color: white; }
+
+        /* STYLE DES LIENS SOCIAUX */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .social-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #333;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border: 1px solid #444;
+        }
+        
+        .social-btn i { font-size: 1.5rem; color: var(--accent-orange); }
+        
+        .social-btn:hover {
+            background-color: var(--accent-orange);
+            color: white;
+            transform: translateY(-3px);
+            border-color: var(--accent-orange);
+        }
+        .social-btn:hover i { color: white; }
+
+        /* --- FOOTER --- */
+        footer { background-color: #000; padding: 50px 10% 20px; font-size: 0.9rem; margin-top: 0; }
+        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-col h4 { color: var(--accent-orange); margin-bottom: 20px; text-transform: uppercase; }
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a { color: #777; }
+        .footer-links a:hover { color: var(--text-light); }
+        .copyright { text-align: center; border-top: 1px solid #333; padding-top: 20px; color: #777; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .about { grid-template-columns: 1fr; text-align: center; }
+            nav ul {
+                position: fixed; top: 70px; right: -100%; background: var(--bg-dark);
+                flex-direction: column; width: 100%; text-align: center; padding: 40px 0; transition: 0.3s;
+            }
+            nav ul.active { right: 0; }
+            .burger { display: block; }
+            .hide-mobile { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#home" class="logo-container">
+            <img src="ltdm-logo.png" alt="Logo Team Du Matz" class="logo-img">
+        </a>
+        <nav>
+            <ul id="nav-list">
+                <li><a href="#home">Accueil</a></li>
+                <li><a href="#event2026">Event 2026</a></li>
+                <li><a href="#history">Historique</a></li>
+                <li><a href="#gallery">Photos</a></li>
+                <li><a href="#partners">Partenaires</a></li>
+                <li><a href="#contact-block">Contact</a></li>
+                <li class="hide-mobile"><a href="#" class="btn" style="padding: 8px 20px; font-size: 0.8rem;">S'inscrire</a></li>
+            </ul>
+        </nav>
+        <div class="burger" id="burger"><i class="fas fa-bars"></i></div>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>LA TEAM DU MATZ</h1>
+        <p>Passion, adrénaline et roulage sur prairie en Picardie.</p>
+        <a href="#event2026" class="btn">PROCHAIN ROULAGE : SEPT 2026</a>
+    </section>
+
+    <section class="about" id="about">
+        <div class="about-text">
+            <h2 class="section-title" style="color: #1A1A1A; text-align: left; margin-bottom: 20px;">Une équipe, une passion 🏍️</h2>
+            <p>Bienvenue sur le site officiel de La Team Du Matz. Nous sommes une association de 20 organisateurs passionnés, moyenne d’âge 20 ans !</p>
+            <p>Notre mission : faire vibrer la passion de la moto dans un esprit convivial. Motocross ou quad, débutant ou confirmé, rejoins-nous.</p>
+            
+            <div class="stats">
+                <div class="stat-box">
+                    <i class="fas fa-users"></i>
+                    <strong>150+</strong> Pilotes
+                </div>
+                <div class="stat-box">
+                    <i class="fas fa-road"></i>
+                    <strong>2 Terrains</strong> 25 Hectares
+                </div>
+            </div>
+        </div>
+
+        <div class="about-img-single">
+            <img src="IMG_3304.jpg" alt="Photo de groupe Team du Matz sur remorque jaune">
+        </div>
+    </section>
+
+    <section class="event" id="event2026">
+        <h2 class="section-title">Weekend 2026</h2>
+        <div class="date-badge">SEPTEMBRE 2026</div>
+        
+        <p style="font-size: 1.2rem; max-width: 800px; margin: 0 auto;">
+            La 3ème édition arrive ! Préparez-vous pour un week-end encore plus intense.
+            <br><span style="color:var(--accent-orange); font-weight:bold; font-size: 1.3rem;">⚠️ Places limitées à 150 pilotes !</span>
+        </p>
+
+        <div class="program-grid">
+            <div class="program-card">
+                <h3><i class="fas fa-motorcycle"></i> Samedi</h3>
+                <p>Roulage libre sur prairie.</p>
+                <p>Nouveaux tracés.</p>
+            </div>
+            <div class="program-card">
+                <h3><i class="fas fa-fire"></i> La Soirée</h3>
+                <p><strong>Cochon à la broche</strong></p>
+                <p>Le repas légendaire de la team 🍖</p>
+                <p>Ambiance festive.</p>
+            </div>
+            <div class="program-card">
+                <h3><i class="fas fa-flag-checkered"></i> Dimanche</h3>
+                <p>Sessions, courses et fun.</p>
+                <p>Tombola Géante.</p>
+            </div>
+        </div>
+        
+        <div style="margin-top: 50px;">
+            <a href="#" class="btn">OUVERTURE DES INSCRIPTIONS BIENTÔT</a>
+        </div>
+    </section>
+
+    <section class="history" id="history">
+        <h2 class="section-title">Nos Éditions Précédentes</h2>
+        
+        <div class="history-grid">
+            
+            <div class="history-card">
+                <div class="history-img-top">
+                    <img src="470874823_122127784556514411_4468118321945531610_n.jpg" alt="Edition 2025">
+                </div>
+                <div class="history-content">
+                    <h3>La Confirmation en 2025 🔥</h3>
+                    <p style="margin-bottom: 20px; color: #ccc;">La deuxième édition a tenu toutes ses promesses. Une météo de rêve.</p>
+                    <ul class="history-list">
+                        <li><i class="fas fa-check"></i> 150 pilotes au rendez-vous.</li>
+                        <li><i class="fas fa-check"></i> 2 Terrains préparés aux petits oignons.</li>
+                        <li><i class="fas fa-check"></i> Première validation FFM.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="history-card">
+                <div class="history-img-top">
+                    <img src="470575679_122127785036514411_6537081070000306511_n.jpg" alt="Edition 2024">
+                </div>
+                <div class="history-content">
+                    <h3>Le Lancement en 2024 🚀</h3>
+                    <p style="margin-bottom: 20px; color: #ccc;">Là où tout a commencé. Une première édition qui a fait le buzz.</p>
+                    <ul class="history-list">
+                        <li><i class="fas fa-check"></i> Une Soirée cochon légendaire.</li>
+                        <li><i class="fas fa-check"></i> Vidéos virales TikTok.</li>
+                        <li><i class="fas fa-check"></i> Des retours 100% positifs.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="security" id="security">
+        <h2 class="section-title">Sécurité Obligatoire</h2>
+        <p style="text-align: center; color: #aaa;">Pas d'équipement = Pas de roulage.</p>
+        <div class="gear-grid">
+            <div class="gear-item"><i class="fas fa-helmet-safety"></i><p>Casque</p></div>
+            <div class="gear-item"><i class="fas fa-mitten"></i><p>Gants</p></div>
+            <div class="gear-item"><i class="fas fa-glasses"></i><p>Lunettes</p></div>
+            <div class="gear-item"><i class="fas fa-shoe-prints"></i><p>Bottes</p></div>
+            <div class="gear-item"><i class="fas fa-shield-halved"></i><p>Gilet</p></div>
+        </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+        <h2 class="section-title">En Action</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="547258092_122094268791034607_964522991871740016_n.jpg" alt="Photo 1"></div>
+            <div class="gallery-item"><img src="546409851_122094270249034607_5731454305487611254_n.jpg" alt="Photo 2"></div>
+            <div class="gallery-item"><img src="546404251_122094273513034607_5513190659355101043_n.jpg" alt="Photo 3"></div>
+            <div class="gallery-item"><img src="547256470_122094264021034607_4008335599786856690_n.jpg" alt="Photo 4"></div>
+            <div class="gallery-item"><img src="546106808_122094272919034607_1158765042213476702_n.jpg" alt="Photo 5"></div>
+            <div class="gallery-item"><img src="547046412_122094268071034607_4451258036776391840_n.jpg" alt="Photo 6"></div>
+            <div class="gallery-item"><img src="545542311_122094274539034607_4305011923952902330_n.jpg" alt="Photo 7"></div>
+            <div class="gallery-item"><img src="545920098_122094269205034607_1242300537232740307_n.jpg" alt="Photo 8"></div>
+            <div class="gallery-item"><img src="547274242_122094267003034607_3701441702614560267_n.jpg" alt="Photo 9"></div>
+            <div class="gallery-item"><img src="545823127_122094273531034607_2824612187868006445_n.jpg" alt="Photo 10"></div>
+        </div>
+    </section>
+
+    <section class="partners" id="partners">
+        <h2 class="section-title" style="color: #1A1A1A; margin-bottom: 10px;">Ils nous soutiennent ❤️</h2>
+        <p style="text-align: center; font-size: 1.2rem; color: #555;">Un grand merci à nos 16 partenaires pour leur confiance.</p>
+
+        <h3 class="category-title">🚜 Agriculture & Paysage</h3>
+        <div class="partners-grid">
+            <div class="partner-card">
+                <div class="card-img"><img src="516629231_17900650596230294_1284723490232341163_n.jpg" alt="La Belle d'Armancourt"></div>
+                <div class="card-content">
+                    <h3>La Belle d'Armancourt</h3>
+                    <div class="activity">Production de carottes & betteraves</div>
+                    <div class="details">📍 8 Grande rue, 80700 Armancourt<br><span class="phone">📞 06 76 26 39 48</span></div>
+                </div>
+            </div>
+            <div class="partner-card">
+                <div class="card-img"><img src="515891786_17901110631230294_8018305797811826413_n.jpg" alt="Agora"></div>
+                <div class="card-content">
+                    <h3>Agora Coopérative</h3>
+                    <div class="activity">Coopérative agricole</div>
+                    <div class="details">📍 2 rue de Roye, 60280 Clairoix<br><span class="phone">🌾 Partenaire agricole</span></div>
+                </div>
+            </div>
+            <div class="partner-card">
+                <div class="card-img"><img src="503586014_17900913171230294_8318363137845334768_n.jpg" alt="TBA Vignon"></div>
+                <div class="card-content">
+                    <h3>T.B.A Vignon</h3>
+                    <div class="activity">Broyage & Location tracteurs</div>
+                    <div class="details">📍 430 rue Brun Marville, 60400 Cuts<br><span class="phone">📞 06 09 42 96 50</span></div>
+                </div>
+            </div>
+            <div class="partner-card">
+                <div class="card-img"><img src="Screenshot 2026-01-02 at 19-31-18 Instagram.png" alt="ITT Vimo"></div>
+                <div class="card-content">
+                    <h3>ITT Vimo Écuvilly</h3>
+                    <div class="activity">Concessionnaire tracteurs & pièces</div>
+                    <div class="details">📍 3 Place de la Mairie, 60310 Écuvilly<br><span class="phone">📞 03 44 43 50 00</span></div>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="category-title">🚗 Auto & Moto</h3>
+        <div class="partners-grid">
+            <div class="partner-card">
+                <div class="card-img"><img src="515579120_17900650578230294_8783727116418960311_n.jpg" alt="MT Auto"></div>
+                <div class="card-content">
+                    <h3>MT Auto</h3>
+                    <div class="activity">Garagiste & Dépannage</div>
+                    <div class="details">📍 21 rue d’en bas, 80500 Becquigny<br><span class="phone">📞 06 82 26 77 16</span></div>
+                </div>
+            </div>
+            <div class="partner-card">
+                <div class="card-img"><img src="516468077_17900913162230294_7745387760070357191_n.jpg" alt="VTT Auto"></div>
+                <div class="card-content">
+                    <h3>VTT Auto</h3>
+                    <div class="activity">Vente véhicules utilitaires</div>
+                    <div class="details">📍 18 rue du Crotois, 60157 Elincourt<br><span class="phone">📞 06 61 64 99 93</span></div>
+                </div>
+            </div>
+            <div class="partner-card">
+                <div class="card-img"><img src="516772157_17901110640230294_8917603327294827892_n.jpg" alt="Dafy Moto"></div>
+                <div class="card-content">
+                    <h3>Dafy Moto Amiens</h3>
+                    <div class="activity">Équipement & Moto</div>
+                    <div class="details">📍 13 rue Laurent Lavoisier, 80330 Longueau<br><span class="phone">📞 03 91 18 66 80</span></div>
+                </div>
+            </div>
+            <div class="partner-card">
+                <div class="card-img"><img src="Screenshot_26.png" alt="BR Design"></div>
+                <div class="card-content">
+                    <h3>BR Design</h3>
+                    <div class="activity">Kit déco 100% personnalisable</div>
+                    <div class="details">📍 ZI SUD, Rue de Paris, 80700 Roye<br><span class="phone">📞 06 49 57 16 05</span></div>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="category-title">🏗️ Matériel & Services</h3>
+        <div class="partners-grid">
+            <div class="partner-card">
+                <div class="card-img"><img src="516160881_17900650605230294_1753407964207682923_n.jpg" alt="GT Loc"></div>
+                <div class="card-content">
+                    <h3>GT Loc</h3>
+                    <div class="activity">Location matériel BTP & Nacelles</div>
+                    <div class="details">📍 ZI Chapelette, 80200 Péronne<br><span class="phone">📞 03 22 37 02 50</span></div>
+                </div>
+            </div>
+            <div class="partner-card">
+                <div class="card-img"><img src="517155113_17900913153230294_4401136013145605813_n.jpg" alt="GT Mat"></div>
+                <div class="card-content">
+                    <h3>GT Mat</h3>
+                    <div class="activity">Vente matériel manutention</div>
+                    <div class="details">📍 Rue Gilles de Gennes, 80200 Péronne<br><span class="phone">📞 03 22 37 02 50</span></div>
+                </div>
+            </div>
+            <div class="partner-card">
+                <div class="card-img"><img src="517278437_17901110643230294_9050401259015656123_n.jpg" alt="Guerdin"></div>
+                <div class="card-content">
+                    <h3>Guerdin</h3>
+                    <div class="activity">Distributeur de fioul</div>
+                    <div class="details">📍 13 rue de Clermont, 60200 Compiègne<br><span class="phone">📞 03 44 83 35 57</span></div>
+                </div>
+            </div>
+            <div class="partner-card">
+                <div class="card-img"><img src="517780029_17900796333230294_2293079032112535903_n.jpg" alt="LMPS"></div>
+                <div class="card-content">
+                    <h3>LMPS Publicité</h3>
+                    <div class="activity">Objets publicitaires personnalisés</div>
+                    <div class="details">📍 415 rue de Gournay, 60490 Ressons<br><span class="phone">📞 03 44 81 71 08</span></div>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="category-title">🛍️ Commerces & Sorties</h3>
+        <div class="partners-grid">
+            <div class="partner-card">
+                <div class="card-img"><img src="516295353_17900650587230294_2756239476750617225_n.jpg" alt="Klarice"></div>
+                <div class="card-content">
+                    <h3>Klarice</h3>
+                    <div class="activity">Prêt-à-porter & Lingerie</div>
+                    <div class="details">📍 6 rue Saint Pierre, 80700 Roye<br><span class="phone">📞 03 22 87 26 90</span></div>
+                </div>
+            </div>
+            <div class="partner-card">
+                <div class="card-img"><img src="516744560_17900796342230294_8060262603031990485_n.jpg" alt="Carrefour Contact"></div>
+                <div class="card-content">
+                    <h3>Carrefour Contact</h3>
+                    <div class="activity">Supermarché</div>
+                    <div class="details">📍 Lieu-dit Le Champ du Curé, 60490 La Neuville<br><span class="phone">📞 03 44 42 64 70</span></div>
+                </div>
+            </div>
+            <div class="partner-card">
+                <div class="card-img"><img src="516557683_17900796360230294_986889230377948648_n.jpg" alt="Tradition de Manon"></div>
+                <div class="card-content">
+                    <h3>Tradition de Manon</h3>
+                    <div class="activity">Boulangerie Artisanale</div>
+                    <div class="details">📍 53c rue de Flandre, 60490 Conchy<br><span class="phone">📞 03 44 83 96 93</span></div>
+                </div>
+            </div>
+            <div class="partner-card">
+                <div class="card-img"><img src="518183799_17901110616230294_2970167096687931373_n.jpg" alt="Sanglitek"></div>
+                <div class="card-content">
+                    <h3>Sanglitek Sound System</h3>
+                    <div class="activity">Sonorisation d'événements</div>
+                    <div class="details">📍 Organisation de soirées<br><span class="phone">📲 Facebook & Instagram</span></div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="contact-section" id="contact-block">
+        <h2 style="color: white; margin-bottom: 10px;">UNE QUESTION ?</h2>
+        <p style="color: #aaa;">La Team est à votre écoute pour toute demande.</p>
+        <div class="contact-info-box">
+            <a href="mailto:contact@lateamdumatz.com" class="contact-btn">
+                <i class="fas fa-envelope"></i> Nous Contacter par Email
+            </a>
+            
+            <div class="social-links">
+                <a href="https://www.facebook.com/lateamdumatz" target="_blank" class="social-btn">
+                    <i class="fab fa-facebook"></i> Facebook
+                </a>
+                <a href="https://www.instagram.com/la_team_matz/" target="_blank" class="social-btn">
+                    <i class="fab fa-instagram"></i> Instagram
+                </a>
+                <a href="https://www.tiktok.com/@team.du.matz" target="_blank" class="social-btn">
+                    <i class="fab fa-tiktok"></i> TikTok
+                </a>
+            </div>
+            
+            <p style="color: #777; margin-top: 20px;">Lassigny, Picardie, France</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>La Team Du Matz</h4>
+                <p>Association de passionnés.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Liens Utiles</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Mentions Légales</a></li>
+                    <li><a href="#">Règlement Intérieur</a></li>
+                    <li><a href="#">Devenir Partenaire</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">&copy; 2026 La Team Du Matz. Créé avec passion.</div>
+    </footer>
+
+    <script>
+        const burger = document.getElementById('burger');
+        const navList = document.getElementById('nav-list');
+        burger.addEventListener('click', () => { navList.classList.toggle('active'); });
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', () => { navList.classList.remove('active'); });
+        });
+    </script>
+</body>
+</html>
